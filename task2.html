@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TastyBite – Food Web App</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Playfair+Display:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pale-orange: #ffe5b4;
+      --light-orange: #ffefd2;
+      --deep-brown: #5c3b00;
+      --orange: #ffa500;
+      --white: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Nunito', sans-serif;
+      background: var(--pale-orange);
+      color: var(--deep-brown);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      background-color: var(--light-orange);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--orange);
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--deep-brown);
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--orange);
+    }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .menu-toggle div {
+      width: 25px;
+      height: 3px;
+      background-color: var(--orange);
+      margin: 4px 0;
+      transition: all 0.3s ease;
+    }
+
+    .hero {
+      padding: 80px 40px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: var(--deep-brown);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 20px auto 0;
+    }
+
+    .main-content {
+      padding: 60px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .card {
+      background: var(--light-orange); /* Matches nav bar */
+      border-radius: 16px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.06);
+      padding: 24px;
+      flex: 1 1 calc(33% - 60px);
+      transition: transform 0.3s ease;
+      text-align: center;
+      color: var(--deep-brown); /* Updated for contrast */
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 1rem;
+    }
+
+    /* Media Queries */
+    @media screen and (max-width: 900px) {
+      .main-content {
+        flex-direction: column;
+        align-items: center;
+        padding: 40px 20px;
+      }
+
+      .card {
+        width: 100%;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      nav {
+        display: none;
+        flex-direction: column;
+        background-color: var(--light-orange);
+        position: absolute;
+        top: 80px;
+        right: 40px;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      }
+
+      nav.show {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">TastyBite</div>
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <nav id="navbar">
+      <a href="#">Home</a>
+      <a href="#">Menu</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Flavors That Feel Like Home</h1>
+    <p>Browse through our curated selection of handcrafted meals, tailored to your taste, beautifully served on every screen size.</p>
+  </section>
+
+  <!-- Responsive Cards -->
+  <section class="main-content">
+    <div class="card">
+      <h3>Breakfast</h3>
+      <p>Fresh starts with warm pancakes, buttery toast, and energizing fruit bowls.</p>
+    </div>
+    <div class="card">
+      <h3>Lunch</h3>
+      <p>Wholesome meals with aromatic spices, fresh herbs, and perfect plating.</p>
+    </div>
+    <div class="card">
+      <h3>Desserts</h3>
+      <p>Sweet treats crafted with care—indulgent, delightful, and made to love.</p>
+    </div>
+  </section>
+
+  <!-- JavaScript for Toggle -->
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById('navbar');
+      nav.classList.toggle('show');
+    }
+  </script>
+</body>
+</html>
